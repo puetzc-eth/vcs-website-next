@@ -1,0 +1,121 @@
+{
+  "common": {
+    "siteName": "VCS - Vereinigung der Chemiestudierenden",
+    "siteDescription": "Vereinigung der Chemiestudierenden an der ETH Zürich"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "events": "Veranstaltungen",
+    "resources": "Ressourcen",
+    "contact": "Kontakt",
+    "settings": "Einstellungen",
+    "profile": "Mein Profil",
+    "dashboard": "Dashboard",
+    "menu": "Menü"
+  },
+  "header": {
+    "search": "Suchen...",
+    "login": "Anmelden",
+    "logout": "Abmelden",
+    "profile": "Profil"
+  },
+  "footer": {
+    "copyright": "© {year} VCS - Vereinigung der Chemiestudierenden ETH Zürich. Alle Rechte vorbehalten.",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum"
+  },
+  "home": {
+    "hero": {
+      "title": "Willkommen bei der VCS",
+      "subtitle": "Vereinigung der Chemiestudierenden an der ETH Zürich",
+      "description": "Wir verbinden Chemiestudierende, fördern den akademischen Austausch und organisieren unvergessliche Events.",
+      "ctaPrimary": "Mitglied werden",
+      "ctaSecondary": "Mehr erfahren"
+    },
+    "features": {
+      "title": "Was wir bieten",
+      "networking": {
+        "title": "Netzwerken",
+        "description": "Vernetze dich mit Kommilitonen, Alumni und Industrie-Experten."
+      },
+      "events": {
+        "title": "Events",
+        "description": "Von Laborführungen bis zu Partys - bei uns ist immer etwas los."
+      },
+      "resources": {
+        "title": "Ressourcen",
+        "description": "Zugang zu Lernmaterialien, Prüfungssammlungen und mehr."
+      },
+      "support": {
+        "title": "Unterstützung",
+        "description": "Wir helfen dir bei Fragen rund ums Studium."
+      }
+    },
+    "news": {
+      "title": "Neuigkeiten",
+      "readMore": "Weiterlesen"
+    }
+  },
+  "search": {
+    "placeholder": "Suchen...",
+    "noResults": "Keine Ergebnisse gefunden",
+    "categories": {
+      "projects": "Projekte",
+      "teaching": "Lehre",
+      "documents": "Dokumente"
+    },
+    "results": {
+      "projects": {
+        "labTour": "Laborführung Organische Chemie",
+        "research": "Forschungsprojekt Katalyse",
+        "collaboration": "Industriekooperation"
+      },
+      "teaching": {
+        "tutoring": "Nachhilfe-Programm",
+        "workshops": "Workshop-Reihe",
+        "mentoring": "Mentoring für Erstis"
+      },
+      "documents": {
+        "exams": "Prüfungssammlung",
+        "summaries": "Zusammenfassungen",
+        "guides": "Studienführer"
+      }
+    }
+  },
+  "auth": {
+    "signIn": "Anmelden",
+    "signOut": "Abmelden",
+    "signInWith": "Mit {provider} anmelden",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "vsethInfo": "Melden Sie sich mit Ihrem VSETH/ETH-Account an, um auf alle Funktionen zuzugreifen.",
+    "error": "Anmeldefehler",
+    "tryAgain": "Erneut versuchen",
+    "backToHome": "Zur Startseite"
+  },
+  "theme": {
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System"
+  },
+  "events": {
+    "title": "Veranstaltungen",
+    "subtitle": "Entdecke unsere kommenden Events und melde dich an.",
+    "noEvents": "Keine kommenden Events",
+    "noEventsDescription": "Schau später nochmal vorbei für neue Veranstaltungen.",
+    "spotsLeft": "Plätze frei",
+    "full": "Ausgebucht",
+    "registrationOpen": "Anmeldung offen",
+    "backToEvents": "Zurück zu Events",
+    "dateTime": "Datum & Zeit",
+    "location": "Ort",
+    "onlineEvent": "Online-Event",
+    "until": "Bis",
+    "registration": "Anmeldung",
+    "participants": "Teilnehmer",
+    "deadline": "Anmeldefrist",
+    "registrationClosed": "Anmeldung geschlossen",
+    "registerExternal": "Extern anmelden"
+  }
+}

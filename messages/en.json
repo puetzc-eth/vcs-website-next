@@ -1,0 +1,121 @@
+{
+  "common": {
+    "siteName": "VCS - Chemistry Students Association",
+    "siteDescription": "Chemistry Students Association at ETH Zurich"
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "events": "Events",
+    "resources": "Resources",
+    "contact": "Contact",
+    "settings": "Settings",
+    "profile": "My Profile",
+    "dashboard": "Dashboard",
+    "menu": "Menu"
+  },
+  "header": {
+    "search": "Search...",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "profile": "Profile"
+  },
+  "footer": {
+    "copyright": "© {year} VCS - Chemistry Students Association ETH Zurich. All rights reserved.",
+    "privacy": "Privacy",
+    "imprint": "Imprint"
+  },
+  "home": {
+    "hero": {
+      "title": "Welcome to VCS",
+      "subtitle": "Chemistry Students Association at ETH Zurich",
+      "description": "We connect chemistry students, foster academic exchange, and organize unforgettable events.",
+      "ctaPrimary": "Become a member",
+      "ctaSecondary": "Learn more"
+    },
+    "features": {
+      "title": "What we offer",
+      "networking": {
+        "title": "Networking",
+        "description": "Connect with fellow students, alumni, and industry experts."
+      },
+      "events": {
+        "title": "Events",
+        "description": "From lab tours to parties - there's always something happening."
+      },
+      "resources": {
+        "title": "Resources",
+        "description": "Access to study materials, exam collections, and more."
+      },
+      "support": {
+        "title": "Support",
+        "description": "We help you with all questions about your studies."
+      }
+    },
+    "news": {
+      "title": "News",
+      "readMore": "Read more"
+    }
+  },
+  "search": {
+    "placeholder": "Search...",
+    "noResults": "No results found",
+    "categories": {
+      "projects": "Projects",
+      "teaching": "Teaching",
+      "documents": "Documents"
+    },
+    "results": {
+      "projects": {
+        "labTour": "Organic Chemistry Lab Tour",
+        "research": "Catalysis Research Project",
+        "collaboration": "Industry Collaboration"
+      },
+      "teaching": {
+        "tutoring": "Tutoring Program",
+        "workshops": "Workshop Series",
+        "mentoring": "Mentoring for Freshmen"
+      },
+      "documents": {
+        "exams": "Exam Collection",
+        "summaries": "Summaries",
+        "guides": "Study Guides"
+      }
+    }
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signInWith": "Sign in with {provider}",
+    "email": "Email",
+    "password": "Password",
+    "vsethInfo": "Sign in with your VSETH/ETH account to access all features.",
+    "error": "Authentication Error",
+    "tryAgain": "Try again",
+    "backToHome": "Back to home"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "events": {
+    "title": "Events",
+    "subtitle": "Discover our upcoming events and register.",
+    "noEvents": "No upcoming events",
+    "noEventsDescription": "Check back later for new events.",
+    "spotsLeft": "spots left",
+    "full": "Fully booked",
+    "registrationOpen": "Registration open",
+    "backToEvents": "Back to events",
+    "dateTime": "Date & Time",
+    "location": "Location",
+    "onlineEvent": "Online event",
+    "until": "Until",
+    "registration": "Registration",
+    "participants": "participants",
+    "deadline": "Deadline",
+    "registrationClosed": "Registration closed",
+    "registerExternal": "Register externally"
+  }
+}

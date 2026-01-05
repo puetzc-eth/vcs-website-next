@@ -1,0 +1,210 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==================== User & Auth ====================
+
+model User {
+  id            String    @id @default(cuid())
+  username      String    @unique // VSETH username (e.g., "puetzc")
+  email         String?
+  name          String?
+  role          Role      @default(MEMBER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  pages         Page[]    @relation("PageAuthor")
+  pagesEdited   Page[]    @relation("PageEditor")
+  events        Event[]   @relation("EventAuthor")
+  eventsEdited  Event[]   @relation("EventEditor")
+  posts         Post[]    @relation("PostAuthor")
+  postsEdited   Post[]    @relation("PostEditor")
+}
+
+enum Role {
+  GUEST
+  MEMBER
+  EDITOR
+  ADMIN
+}
+
+// ==================== Pages (Static Content) ====================
+
+model Page {
+  id            String    @id @default(cuid())
+  slug          String    @unique // e.g., "vorstand", "die-vcs"
+  
+  // Multilingual content
+  titleDe       String
+  titleEn       String?
+  contentDe     String    @db.Text // Rich text content (stored as HTML or JSON)
+  contentEn     String?   @db.Text
+  
+  // SEO
+  metaDescDe    String?
+  metaDescEn    String?
+  
+  // Status
+  published     Boolean   @default(false)
+  publishedAt   DateTime?
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  authorId      String
+  author        User      @relation("PageAuthor", fields: [authorId], references: [id])
+  lastEditorId  String?
+  lastEditor    User?     @relation("PageEditor", fields: [lastEditorId], references: [id])
+  
+  // Navigation
+  menuCategory  String?   // e.g., "dieVcs", "events", "bamk"
+  menuOrder     Int?
+}
+
+// ==================== Events ====================
+
+model Event {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  
+  // Multilingual content
+  titleDe       String
+  titleEn       String?
+  descriptionDe String    @db.Text
+  descriptionEn String?   @db.Text
+  
+  // Event details
+  startDate     DateTime
+  endDate       DateTime?
+  location      String?
+  isOnline      Boolean   @default(false)
+  
+  // Registration
+  requiresRegistration Boolean @default(false)
+  maxParticipants      Int?
+  registrationDeadline DateTime?
+  registrationUrl      String?  // External registration (optional)
+  
+  // Image
+  imageUrl      String?
+  
+  // Status
+  published     Boolean   @default(false)
+  featured      Boolean   @default(false)
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  authorId      String
+  author        User      @relation("EventAuthor", fields: [authorId], references: [id])
+  lastEditorId  String?
+  lastEditor    User?     @relation("EventEditor", fields: [lastEditorId], references: [id])
+  registrations EventRegistration[]
+  
+  // Categories
+  category      EventCategory @default(OTHER)
+}
+
+// ==================== Event Registrations ====================
+
+model EventRegistration {
+  id            String    @id @default(cuid())
+  
+  // Event relation
+  eventId       String
+  event         Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  
+  // Participant info
+  name          String
+  email         String
+  username      String?   // VSETH username if logged in
+  
+  // Additional info
+  dietaryRestrictions String?
+  comments      String?
+  
+  // Status
+  status        RegistrationStatus @default(CONFIRMED)
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  
+  @@unique([eventId, email])  // One registration per email per event
+}
+
+enum RegistrationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  WAITLIST
+}
+
+enum EventCategory {
+  PARTY
+  WORKSHOP
+  HOPO
+  CAREER
+  ERSTI
+  OTHER
+}
+
+// ==================== News/Blog Posts ====================
+
+model Post {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  
+  // Multilingual content
+  titleDe       String
+  titleEn       String?
+  contentDe     String    @db.Text
+  contentEn     String?   @db.Text
+  excerptDe     String?   // Short preview text
+  excerptEn     String?
+  
+  // Image
+  imageUrl      String?
+  
+  // Status
+  published     Boolean   @default(false)
+  publishedAt   DateTime?
+  featured      Boolean   @default(false)
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  authorId      String
+  author        User      @relation("PostAuthor", fields: [authorId], references: [id])
+  lastEditorId  String?
+  lastEditor    User?     @relation("PostEditor", fields: [lastEditorId], references: [id])
+}
+
+// ==================== Media Library ====================
+
+model Media {
+  id            String    @id @default(cuid())
+  filename      String
+  originalName  String
+  mimeType      String
+  size          Int       // in bytes
+  url           String    // Storage URL (e.g., S3, Cloudinary)
+  altText       String?
+  
+  createdAt     DateTime  @default(now())
+  uploadedBy    String?   // User ID who uploaded
+}
